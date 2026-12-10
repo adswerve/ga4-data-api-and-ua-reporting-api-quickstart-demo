@@ -15,10 +15,9 @@ from google.analytics.data_v1beta.types import Metric
 from google.analytics.data_v1beta.types import RunReportRequest
 import pandas as pd
 import os
-KEY_FILE_LOCATION = os.path.normpath(
-            os.path.join(os.path.dirname(__file__), "../sandbox", "adswerve-ts-content-marketing-sa.json"))
+KEY_FILE_LOCATION = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "service-account.json")
 #  TODO(developer): replace with your Google Analytics 4 property ID before running the sample.
-PROPERTY_ID = "206551716"
+PROPERTY_ID = os.environ.get("GA4_PROPERTY_ID", "YOUR-GA4-PROPERTY-ID")
 
 
 
