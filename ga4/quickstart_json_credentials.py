@@ -36,9 +36,8 @@ from google.analytics.data_v1beta.types import RunReportRequest
 
 import os
 
-KEY_FILE_LOCATION = os.path.normpath(
-            os.path.join(os.path.dirname(__file__), "../sandbox", "adswerve-ts-content-marketing-sa.json"))
-PROPERTY_ID = "206551716"
+KEY_FILE_LOCATION = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "service-account.json")
+PROPERTY_ID = os.environ.get("GA4_PROPERTY_ID", "YOUR-GA4-PROPERTY-ID")
 
 
 def sample_run_report(property_id="YOUR-GA4-PROPERTY-ID", credentials_json_path=""):

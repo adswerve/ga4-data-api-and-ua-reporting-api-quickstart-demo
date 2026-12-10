@@ -13,13 +13,10 @@ from google.analytics.data_v1beta.types import RunReportRequest
 
 
 import os
-file_path = os.path.normpath(
-            os.path.join(os.path.dirname(__file__), "../sandbox", "adswerve-ts-content-marketing-sa.json"))
+KEY_FILE_LOCATION = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "service-account.json")
+os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = KEY_FILE_LOCATION
 
-KEY_FILE_LOCATION = file_path
-os.environ["GOOGLE_APPLICATION_CREDENTIALS"]  = KEY_FILE_LOCATION
-
-PROPERTY_ID = "206551716"
+PROPERTY_ID = os.environ.get("GA4_PROPERTY_ID", "YOUR-GA4-PROPERTY-ID")
 
 def run_sample(property_id="YOUR-GA4-PROPERTY-ID"):
     """Runs the sample."""

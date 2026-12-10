@@ -12,12 +12,9 @@ from oauth2client.service_account import ServiceAccountCredentials
 import os
 import pandas as pd
 
-file_path = os.path.normpath(
-            os.path.join(os.path.dirname(__file__), "../sandbox", "adswerve-ts-content-marketing-sa.json"))
-
 SCOPES = ['https://www.googleapis.com/auth/analytics.readonly']
-KEY_FILE_LOCATION = file_path
-VIEW_ID = '146223021'
+KEY_FILE_LOCATION = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "service-account.json")
+VIEW_ID = os.environ.get("UA_VIEW_ID", "YOUR-UA-VIEW-ID")
 
 
 def initialize_analyticsreporting():
